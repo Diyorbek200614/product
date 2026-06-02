@@ -1,0 +1,39 @@
+{% load group_tags %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Bosh sahifa{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Bosh sahifa</a>
+        <a href="{% url 'product_list' %}">Mahsulotlar</a>
+        <a href="{% url 'category_list' %}">Kategoriyalar</a>
+        <a href="{% url 'book_list' %}">Kitoblar</a>
+        <a href="{% url 'contact_create' %}">Bog'lanish</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}">Profil</a>
+            <a href="{% url 'logout' %}">Chiqish</a>
+        {% else %}
+            <a href="{% url 'login' %}">Kirish</a>
+            <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+        {% endif %}
+    </nav>
+    {% if user.is_authenticated %}
+        <p>
+            Guruhlar:
+            {% for group in user.groups.all %}
+                {{ group.name }}
+            {% empty %}
+                Guruh mavjud emas
+            {% endfor %}
+        </p>
+        {% if user|has_group:"Managers" %}
+            <a href="{% url 'manager_panel' %}">Manager panel</a>
+        {% endif %}
+    {% endif %}
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

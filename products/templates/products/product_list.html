@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Mahsulotlar{% endblock %}
+{% block content %}
+    <h1>Barcha mahsulotlar</h1>
+    {% if perms.products.add_product %}
+        <a href="{% url 'product_create' %}">Product qo'shish</a>
+    {% endif %}
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong> -
+                {{ product.price }} so'm,
+                qolgan: {{ product.quantity }},
+                kategoriya: {{ product.category|default:"Biriktirilmagan" }}
+                <br>
+                {{ product.description }}
+                <br>
+                <small>{{ product.created_at }}</small>
+            </li>
+        {% empty %}
+            <li>Hozircha mahsulotlar mavjud emas.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

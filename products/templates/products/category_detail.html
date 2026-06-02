@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+    <h1>{{ category.name }}</h1>
+    <ul>
+        {% for product in products %}
+            <li>{{ product.name }} - {{ product.price }} so'm</li>
+        {% empty %}
+            <li>Bu kategoriyada mahsulot yo'q.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

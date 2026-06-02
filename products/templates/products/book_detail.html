@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+    <h1>{{ book.title }}</h1>
+    <p>Muallifi: {{ book.author }}</p>
+    <p>Sahifalar soni: {{ book.pages }}</p>
+    <p>Narxi: {{ book.price }} so'm</p>
+    <a href="{% url 'book_edit' book.id %}">Tahrirlash</a>
+    <a href="{% url 'book_delete' book.id %}">O'chirish</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Kitoblar{% endblock %}
+{% block content %}
+    <h1>Kitoblar</h1>
+    <a href="{% url 'book_create' %}">Yangi kitob qo'shish</a>
+    <ul>
+        {% for book in books %}
+            <li><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></li>
+        {% empty %}
+            <li>Hozircha kitoblar mavjud emas.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Mahsulot qo'shish{% endblock %}
+{% block content %}
+    <h1>Mahsulot qo'shish</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Saqlash</button>
+    </form>
+{% endblock %}

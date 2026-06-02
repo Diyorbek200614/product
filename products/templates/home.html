@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Bosh sahifa{% endblock %}
+{% block content %}
+    <h1>Bosh sahifa</h1>
+    {% if user.is_authenticated %}
+        {% if user.role == 'admin' %}
+            <p>Siz adminsiz</p>
+        {% elif user.role == 'teacher' %}
+            <p>Siz o'qituvchisiz</p>
+        {% elif user.role == 'student' %}
+            <p>Siz o'quvchisiz</p>
+        {% endif %}
+    {% else %}
+        <p>Tizimga kirishingiz yoki ro'yxatdan o'tishingiz mumkin.</p>
+    {% endif %}
+{% endblock %}

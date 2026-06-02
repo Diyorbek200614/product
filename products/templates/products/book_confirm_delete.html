@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Kitobni o'chirish{% endblock %}
+{% block content %}
+    <h1>{{ book.title }} kitobini o'chirish</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ha, o'chirish</button>
+    </form>
+{% endblock %}
